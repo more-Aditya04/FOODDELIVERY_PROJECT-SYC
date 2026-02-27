@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/* Modern CSS Variables with Enhanced Color Palette */
+:root {
+  /* Primary Colors - Vibrant Orange */
+  --primary: #ff6b35;
+  --primary-dark: #e85d2c;
+  --primary-light: #ff8c61;
+  
+  /* Secondary Colors - Teal */
+  --secondary: #00d4aa;
+  --secondary-dark: #00b894;
+  
+  /* Accent Colors */
+  --accent-purple: #a855f7;
+  --accent-blue: #3b82f6;
+  --accent-pink: #ec4899;
+  
+  /* Neutral Colors */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-900: #111827;
+  
+  /* Enhanced Shadows with Color */
+  --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 20px -5px rgba(0, 0, 0, 0.15), 0 4px 8px -2px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 20px 30px -8px rgba(0, 0, 0, 0.18), 0 8px 16px -4px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 30px 60px -15px rgba(0, 0, 0, 0.25), 0 12px 24px -6px rgba(0, 0, 0, 0.15);
+  --shadow-3xl: 0 40px 80px -20px rgba(0, 0, 0, 0.3), 0 16px 32px -8px rgba(0, 0, 0, 0.2);
+  
+  /* Colored Shadows */
+  --shadow-orange: 0 10px 30px -5px rgba(255, 107, 53, 0.3), 0 4px 12px -2px rgba(255, 107, 53, 0.2);
+  --shadow-purple: 0 10px 30px -5px rgba(168, 85, 247, 0.3), 0 4px 12px -2px rgba(168, 85, 247, 0.2);
+  --shadow-blue: 0 10px 30px -5px rgba(59, 130, 246, 0.3), 0 4px 12px -2px rgba(59, 130, 246, 0.2);
+}
+
+/* Base styles with modern font */
+body {
+  @apply bg-gradient-to-br from-gray-50 via-white to-gray-50 text-gray-900 min-h-screen;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Enhanced Button Styles with Stronger Shadows */
+.btn-primary {
+  @apply bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-1;
+  box-shadow: 0 10px 25px -5px rgba(255, 107, 53, 0.4), 0 4px 12px -2px rgba(255, 107, 53, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 20px 40px -8px rgba(255, 107, 53, 0.5), 0 8px 20px -4px rgba(255, 107, 53, 0.4);
+}
+
+.btn-secondary {
+  @apply bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5;
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.15), 0 2px 8px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.2), 0 4px 12px -2px rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline {
+  @apply border-2 border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5;
+  box-shadow: 0 6px 20px -4px rgba(255, 107, 53, 0.25), 0 2px 8px -1px rgba(255, 107, 53, 0.15);
+}
+
+.btn-outline:hover {
+  box-shadow: 0 12px 30px -6px rgba(255, 107, 53, 0.4), 0 4px 12px -2px rgba(255, 107, 53, 0.3);
+}
+
+/* Modern Input Fields with Shadow */
+.input-field {
+  @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-500 outline-none transition-all duration-300 bg-white hover:border-gray-300;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.08), 0 1px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.input-field:focus {
+  box-shadow: 0 4px 16px -4px rgba(255, 107, 53, 0.2), 0 2px 8px -2px rgba(255, 107, 53, 0.15);
+}
+
+/* Enhanced Card Styles with Prominent Shadows */
+.card {
+  @apply bg-white rounded-2xl transition-all duration-300 border border-gray-100 overflow-hidden;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.12), 0 4px 12px -3px rgba(0, 0, 0, 0.08);
+}
+
+.card:hover {
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2), 0 8px 20px -5px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Modern Badges with Enhanced Shadows */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  box-shadow: 0 4px 12px -3px rgba(0, 0, 0, 0.15), 0 2px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.badge-success {
+  @apply bg-gradient-to-r from-green-100 to-green-200 text-green-800 border border-green-300;
+}
+
+.badge-warning {
+  @apply bg-gradient-to-r from-yellow-100 to-yellow-200 text-yellow-800 border border-yellow-300;
+}
+
+.badge-error {
+  @apply bg-gradient-to-r from-red-100 to-red-200 text-red-800 border border-red-300;
+}
+
+.badge-info {
+  @apply bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800 border border-blue-300;
+}
+
+/* Enhanced Animations */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(-20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(20px, -50px) scale(1.1);
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  75% {
+    transform: translate(50px, 50px) scale(1.05);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+/* Custom Scrollbar - Modern Design */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-orange-400 to-orange-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-orange-500 to-orange-700;
+}
+
+/* Leaflet Map Styles - Enhanced with Stronger Shadow */
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2), 0 8px 20px -5px rgba(0, 0, 0, 0.15);
+}
+
+.custom-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3), 0 12px 24px -6px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.leaflet-popup-content {
+  margin: 16px 20px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.leaflet-popup-tip {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Loading States */
+.skeleton {
+  @apply bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 animate-pulse rounded-lg;
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.map-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  border-radius: 1rem;
+  min-height: 400px;
+}
+
+.map-loading::after {
+  content: '';
+  width: 50px;
+  height: 50px;
+  border: 5px solid #e5e7eb;
+  border-top: 5px solid #ff6b35;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Hover Effects with Enhanced Shadows */
+.hover-lift {
+  @apply transition-all duration-300;
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.12), 0 3px 10px -2px rgba(0, 0, 0, 0.08);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 10px 25px -6px rgba(0, 0, 0, 0.18);
+}
+
+/* Utility Shadow Classes */
+.shadow-orange {
+  box-shadow: 0 10px 30px -5px rgba(255, 107, 53, 0.3), 0 4px 12px -2px rgba(255, 107, 53, 0.2);
+}
+
+.shadow-orange-lg {
+  box-shadow: 0 20px 40px -8px rgba(255, 107, 53, 0.4), 0 8px 20px -4px rgba(255, 107, 53, 0.3);
+}
+
+.shadow-purple {
+  box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.3), 0 4px 12px -2px rgba(168, 85, 247, 0.2);
+}
+
+.shadow-purple-lg {
+  box-shadow: 0 20px 40px -8px rgba(168, 85, 247, 0.4), 0 8px 20px -4px rgba(168, 85, 247, 0.3);
+}
+
+.shadow-blue {
+  box-shadow: 0 10px 30px -5px rgba(59, 130, 246, 0.3), 0 4px 12px -2px rgba(59, 130, 246, 0.2);
+}
+
+.shadow-inner-glow {
+  box-shadow: inset 0 2px 8px -2px rgba(255, 255, 255, 0.5), 0 8px 24px -6px rgba(0, 0, 0, 0.15);
+}

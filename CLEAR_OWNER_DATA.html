@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Owner Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #7c3aed;
+        }
+        button {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #6d28d9;
+        }
+        .info {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .data {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Fix Owner Restaurant IDs</h1>
+        
+        <div class="info">
+            <strong>Problem:</strong> You're seeing orders and revenue from other owners' restaurants.
+            <br><br>
+            <strong>Solution:</strong> Clear the wrong data and sign up again.
+        </div>
+
+        <h2>Step 1: Check Current Data</h2>
+        <button onclick="checkData()">Check Current Data</button>
+        <div id="currentData"></div>
+
+        <h2>Step 2: Clear Owner Data</h2>
+        <button onclick="clearData()">Clear All Owner Data</button>
+        <div id="clearResult"></div>
+
+        <h2>Step 3: Next Steps</h2>
+        <div class="info">
+            After clearing:
+            <ol>
+                <li>Go to <a href="http://localhost:5173/owner/signup" target="_blank">Owner Signup</a></li>
+                <li>Create a new owner account with restaurant</li>
+                <li>Check browser console for "Restaurant created with ID: X"</li>
+                <li>Verify dashboard shows 0 orders and $0 revenue</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function checkData() {
+            const owner = localStorage.getItem('owner');
+            const token = localStorage.getItem('ownerToken');
+            const restaurantIds = localStorage.getItem('ownerRestaurantIds');
+
+            let html = '<div class="data">';
+            html += '<strong>Owner Data:</strong>\n';
+            html += owner ? JSON.stringify(JSON.parse(owner), null, 2) : 'Not set';
+            html += '\n\n<strong>Token:</strong>\n';
+            html += token ? token.substring(0, 50) + '...' : 'Not set';
+            html += '\n\n<strong>Restaurant IDs:</strong>\n';
+            html += restaurantIds || 'Not set';
+            html += '</div>';
+
+            if (restaurantIds) {
+                const ids = JSON.parse(restaurantIds);
+                if (ids.length > 1) {
+                    html += '<div class="info"><strong>⚠️ Issue Found:</strong> You have ' + ids.length + ' restaurant IDs. A new owner should only have 1.</div>';
+                } else if (ids.length === 0) {
+                    html += '<div class="info"><strong>⚠️ Issue Found:</strong> You have 0 restaurant IDs. You should have at least 1.</div>';
+                } else {
+                    html += '<div class="success"><strong>✓ Looks OK:</strong> You have 1 restaurant ID.</div>';
+                }
+            }
+
+            document.getElementById('currentData').innerHTML = html;
+        }
+
+        function clearData() {
+            // Clear all owner-related data
+            localStorage.removeItem('owner');
+            localStorage.removeItem('ownerToken');
+            localStorage.removeItem('ownerRestaurantIds');
+
+            document.getElementById('clearResult').innerHTML = 
+                '<div class="success"><strong>✓ Cleared!</strong> All owner data has been removed from localStorage.<br><br>You can now sign up as a new owner.</div>';
+        }
+
+        // Auto-check on load
+        window.onload = checkData;
+    </script>
+</body>
+</html>
